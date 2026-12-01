@@ -39,7 +39,7 @@ function buildWelcome(member) {
           .setDisabled(true),
           new ButtonBuilder().setLabel('Verify').setStyle(ButtonStyle.Link).setURL(LINKS.verify),
         new ButtonBuilder().setLabel('Dashboard').setStyle(ButtonStyle.Link).setURL(LINKS.dashboard),
-        new ButtonBuilder().setLabel('Order').setStyle(ButtonStyle.Link).setURL(LINKS.order)
+        new ButtonBuilder().setLabel('Services').setStyle(ButtonStyle.Link).setURL(LINKS.order)
       )
     )
     .addSeparatorComponents(
