@@ -21,15 +21,18 @@ const LINKS = {
   verify: 'https://discord.com/channels/1537352600700329994/1550925130232889406',
 };
 
-const welcomeText = (member, joined) =>
+const welcomeText = (member) =>
   `Welcome <@${member.id}> (@${member.user.username}) to **${member.guild.name}**!\n-# The ***Star*** in your designs`;
 // ======================
 
-function buildWelcome(member) {
-  const joined = Math.floor((member.joinedTimestamp ?? Date.now()) / 1000);
+const linkButton = (label, url) =>
+  new ButtonBuilder().setLabel(label).setStyle(ButtonStyle.Link).setURL(url);
 
+function buildWelcome(member) {
   return new ContainerBuilder()
-    .addTextDisplayComponents(new TextDisplayBuilder().setContent(welcomeText(member, joined)))
+    .addTextDisplayComponents(
+      new TextDisplayBuilder().setContent(welcomeText(member))
+    )
     .addActionRowComponents(
       new ActionRowBuilder().addComponents(
         new ButtonBuilder()
@@ -37,16 +40,18 @@ function buildWelcome(member) {
           .setLabel(String(member.guild.memberCount))
           .setStyle(ButtonStyle.Secondary)
           .setDisabled(true),
-          new ButtonBuilder().setLabel('Verify').setStyle(ButtonStyle.Link).setURL(LINKS.verify),
-        new ButtonBuilder().setLabel('Dashboard').setStyle(ButtonStyle.Link).setURL(LINKS.dashboard),
-        new ButtonBuilder().setLabel('Services').setStyle(ButtonStyle.Link).setURL(LINKS.order)
+        linkButton('Verify', LINKS.verify),
+        linkButton('Dashboard', LINKS.dashboard),
+        linkButton('Services', LINKS.order)
       )
     )
     .addSeparatorComponents(
       new SeparatorBuilder().setDivider(true).setSpacing(SeparatorSpacingSize.Small)
     )
     .addMediaGalleryComponents(
-      new MediaGalleryBuilder().addItems(new MediaGalleryItemBuilder().setURL(FOOTER_URL))
+      new MediaGalleryBuilder().addItems(
+        new MediaGalleryItemBuilder().setURL(FOOTER_URL)
+      )
     );
 }
 
@@ -58,13 +63,17 @@ async function sendWelcome(member) {
     return false;
   }
 
-  await channel.send({
-    components: [buildWelcome(member)],
-    flags: MessageFlags.IsComponentsV2,
-    allowedMentions: { users: [member.id] },
-  });
-
-  return true;
+  try {
+    await channel.send({
+      components: [buildWelcome(member)],
+      flags: MessageFlags.IsComponentsV2,
+      allowedMentions: { users: [member.id] },
+    });
+    return true;
+  } catch (e) {
+    console.error('[Welcome] Failed to send welcome message:', e.message);
+    return false;
+  }
 }
 
 async function handleMemberJoin(member) {

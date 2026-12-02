@@ -1,4 +1,3 @@
-
 const fs = require('fs');
 const path = require('path');
 
@@ -22,6 +21,9 @@ const dashboard = require('./prefixCommands/dashboard');
 // Member logger
 const { registerMemberLogger } = require('./utils/memberLogger');
 
+// Welcome message
+const { handleMemberJoin } = require('./utils/welcome');
+
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
@@ -35,8 +37,15 @@ const client = new Client({
 // Register member logger
 registerMemberLogger(client);
 
+// Welcome new members
+client.on('guildMemberAdd', (member) =>
+  handleMemberJoin(member).catch((e) =>
+    console.error('Welcome failed:', e)
+  )
+);
+
 // Channel, message and role loggers
-require('./utils/loggers')(client);   // <- add this line
+require('./utils/loggers')(client);
 
 // Load command folders
 const loadFolder = (folder) => {
