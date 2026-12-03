@@ -65,8 +65,24 @@ Clients may use completed work for the purpose agreed upon when ordering. Do not
 
 For questions or order concerns, contact the Star Studios™ team through the official support system.`;
 
-const COC_TEXT = `# CODE OF CONDUCT
-Add your Code of Conduct text here.`;
+const COC_TEXT = `# Chain of Command
+- <@1569300861618884679>
+- <@1569319178903494737>
+- <@1569319671469965453>
+- <@1569320582191779861>
+- <@1569321680294387855>
+- <@1569321574299996180>
+- <@1569320870957289483>
+- <@1569326394754732144>
+- <@1569326580055150723>
+- <@1569326720601952276>
+- <@1569327085603000451>
+- <@1569327227311751218>
+- <@1569330695145259178>
+- <@1569330826158800996>
+- <@1537381945133113364>
+- <@1537382182820126831>
+- <@1549089985217433620>`;
 
 const SERVICES_URL = 'https://discord.com/channels/1537352600700329994/1537371641724665937';
 
