@@ -1,4 +1,3 @@
-
 const fs = require('fs');
 
 const {
@@ -25,19 +24,19 @@ const ticketByChannel = (channelId) =>
     (t) => t.channelId === channelId && t.status === 'open'
   );
 
+// Makes a username safe to use inside a Discord channel name
+const nameSafe = (s) =>
+  String(s || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, '')
+    .slice(0, 30) || 'user';
+
 const ticketControls = () => row(
   btn('ticket_claim', 'Claim', ButtonStyle.Success),
   btn('ticket_unclaim', 'Unclaim'),
   btn('ticket_rename', 'Rename'),
   btn('ticket_close', 'Close', ButtonStyle.Danger),
 );
-
-const supportPanel = () => box({
-  lines: [
-    '# Support\nNeed help, have a question or want to talk to the team? Open a ticket and a staff member will be with you shortly.',
-  ],
-  rows: [row(btn('ticket_open', 'Open Ticket', ButtonStyle.Primary))],
-});
 
 async function logTicket(client, container, files = []) {
   const ch = await client.channels.fetch(CH.ticketLog);
@@ -69,6 +68,12 @@ async function openTicket(i, type = 'support') {
   const id = db.counter;
 
   const isCareer = type === 'career';
+
+  // How many tickets this user has opened (including this one): 1, 2, 3...
+  const userTicketNumber =
+    Object.values(db.tickets).filter((t) => t.userId === i.user.id).length + 1;
+
+  const channelName = `${isCareer ? 'career' : 'ticket'}-${nameSafe(i.user.username)}-${userTicketNumber}`;
 
   const overwrites = [
     {
@@ -108,7 +113,7 @@ async function openTicket(i, type = 'support') {
   }
 
   const channel = await i.guild.channels.create({
-    name: `${isCareer ? 'career' : 'ticket'}-${String(id).padStart(4, '0')}`,
+    name: channelName,
     type: ChannelType.GuildText,
     parent: TICKET_CATEGORY_ID || null,
     topic: `${isCareer ? 'Career' : 'Support'} Ticket #${id} • opened by ${i.user.tag} (${i.user.id})`,
@@ -121,7 +126,7 @@ async function openTicket(i, type = 'support') {
     channelId: channel.id,
     userId: i.user.id,
     userTag: i.user.tag,
-    name: channel.name,
+    name: channel.name, // the ticket's own name (claiming only changes the channel name, not this)
     status: 'open',
     openedAt: Date.now(),
     claimedBy: null,
@@ -226,6 +231,18 @@ async function claimTicket(i, claim) {
       })
     )
   );
+
+  // Claimed -> "<claimer>-handling", unclaimed -> back to the ticket's own name.
+  // Done after replying because Discord rate-limits channel renames.
+  const newName = claim ? `${nameSafe(i.user.username)}-handling` : t.name;
+
+  if (i.channel.name !== newName) {
+    try {
+      await i.channel.setName(newName);
+    } catch (e) {
+      console.error('Ticket claim rename failed:', e.message);
+    }
+  }
 }
 
 /* ---------------- rename ---------------- */
@@ -437,7 +454,6 @@ function loadTranscript(t) {
 }
 
 module.exports = {
-  supportPanel,
   openTicket,
   claimTicket,
   showRenameModal,

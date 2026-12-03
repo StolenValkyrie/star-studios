@@ -65,6 +65,9 @@ Clients may use completed work for the purpose agreed upon when ordering. Do not
 
 For questions or order concerns, contact the Star Studios™ team through the official support system.`;
 
+const COC_TEXT = `# CODE OF CONDUCT
+Add your Code of Conduct text here.`;
+
 const SERVICES_URL = 'https://discord.com/channels/1537352600700329994/1537371641724665937';
 
 const ROBLOX_GROUP_URL = 'https://www.roblox.com/communities/164925613';
@@ -88,8 +91,11 @@ async function handleTerms(i) {
 async function handleSelect(i) {
   const choice = i.values[0];
 
-  if (choice === 'careers') {
-    return tickets.openTicket(i, 'career');
+  if (choice === 'coc') {
+    const container = new ContainerBuilder()
+      .addTextDisplayComponents(text(COC_TEXT));
+
+    return i.reply(msg(container, true));
   }
 
   if (choice === 'roblox_group') {
@@ -156,7 +162,7 @@ module.exports = {
 
     // Assistance text
     container.addTextDisplayComponents(
-      text('## Need assistance?\nClick the button below to get support.')
+      text('##<:assistance:1577987401651847209> Need assistance?\nClick the button below to get support.')
     );
 
     // Assistance button
@@ -184,17 +190,17 @@ module.exports = {
       .setPlaceholder('Explore Star options')
       .addOptions(
         {
-          label: 'Careers',
-          description: 'Open a Careers ticket',
-          value: 'careers',
+          label: '<:coc:1577986709214199828>CoC',
+          description: 'Read our Code of Conduct',
+          value: 'coc',
         },
         {
-          label: 'Roblox Group',
+          label: '<:groups:1577986959324749954> Roblox Group',
           description: 'Visit our Roblox group',
           value: 'roblox_group',
         },
         {
-          label: 'Affiliates',
+          label: '<:partner:1577266072673984533> Affiliates',
           description: 'Learn about our affiliates',
           value: 'affiliates',
         }
