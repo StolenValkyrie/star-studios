@@ -178,7 +178,7 @@ module.exports = {
 
     // Assistance text
     container.addTextDisplayComponents(
-      text('##<:assistance:1577987401651847209> Need assistance?\nClick the button below to get support.')
+      text('## <:assistance:1577987401651847209> Need assistance?\nClick the button below to get support.')
     );
 
     // Assistance button
@@ -206,8 +206,8 @@ module.exports = {
       .setPlaceholder('Explore Star options')
       .addOptions(
         {
-          label: '<:coc:1577986709214199828>CoC',
-          description: 'Read our Code of Conduct',
+          label: '<:coc:1577986709214199828> Chain of Command',
+          description: 'Read our CoC',
           value: 'coc',
         },
         {
