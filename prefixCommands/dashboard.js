@@ -77,6 +77,11 @@ async function handleTerms(i) {
   const container = new ContainerBuilder()
     .addTextDisplayComponents(text(TOS_TEXT));
 
+  if (FOOTER) {
+    container.addSeparatorComponents(divider());
+    container.addMediaGalleryComponents(gallery(FOOTER));
+  }
+
   return i.reply(msg(container, true));
 }
 
@@ -109,6 +114,11 @@ async function handleSelect(i) {
       .addMediaGalleryComponents(gallery(AFFILIATES_BANNER_URL))
       .addSeparatorComponents(divider())
       .addTextDisplayComponents(text(AFFILIATES_REPLY));
+
+    if (FOOTER) {
+      container.addSeparatorComponents(divider());
+      container.addMediaGalleryComponents(gallery(FOOTER));
+    }
 
     return i.reply(msg(container, true));
   }
