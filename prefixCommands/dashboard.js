@@ -1,4 +1,3 @@
-
 const {
   ContainerBuilder,
   StringSelectMenuBuilder,
@@ -14,15 +13,63 @@ const tickets = require('../utils/tickets');
 
 // ───────────── CUSTOMIZE THESE ─────────────
 
-const BANNER_URL = 'https://cdn.phototourl.com/member/2026-11-30-0acafdf6-ac3d-4fce-a2b1-b55c23128be3.png'; // Add your banner URL
+const BANNER_URL = 'https://cdn.phototourl.com/member/2026-11-30-0acafdf6-ac3d-4fce-a2b1-b55c23128be3.png';
 
-const TOS_TEXT = 'By ordering from us, you agree to all of our ToS. (placeholder)';
+const AFFILIATES_BANNER_URL = 'https://cdn.phototourl.com/member/2026-12-03-3c56ae69-579f-4c55-924d-103a98bde2f9.png';
+
+const TOS_TEXT = `# STAR STUDIOS™
+## TERMS OF SERVICE
+**Customer Guidelines & Order Policies**
+
+Star Studios™ provides custom liveries and creative services for Roblox communities. By placing an order, you agree to the terms below.
+
+## PAGE 1 — ORDERS & COMMUNICATION
+
+### 1. Placing an Order
+Submit orders through the official Star Studios™ order system. Include clear requirements, references, and any necessary details. An order is confirmed only after an executive or assigned designer accepts it.
+
+### 2. Design Preview
+Before payment, clients will receive a **test livery preview** to review the design direction and quality. This preview is a sample of the work Star Studios™ intends to create, not the completed order.
+
+### 3. Communication
+Keep order discussions in the assigned ticket or official order channel. Please remain respectful, provide requested details promptly, and avoid duplicate tickets or pressuring staff.
+
+---
+
+## PAGE 2 — PRICING & PAYMENT
+
+### 4. Pricing
+Confirm the total price and included services with Star Studios™ before paying. Additional requests or changes beyond the agreed scope may require an updated price, which will be discussed before work continues.
+
+### 5. Payment Methods
+Accepted payment methods may include **gift cards, Robux, and Nitro or server boosts**. Availability and terms must be discussed and approved by Star Studios™ executives before payment.
+
+### 6. Tax & Transaction Fees
+Where a payment method applies a **30% platform tax or transaction deduction**, the client is responsible for covering that amount. This helps ensure Star Studios™ receives the agreed payment after the deduction. Studio Elite members are exempt from paying the 30% tax. The final amount will be confirmed with the client before payment is made.
+
+---
+
+## PAGE 3 — DELIVERY, REVISIONS & REFUNDS
+
+### 7. Delivery
+Delivery times are estimates and may vary depending on order complexity, workload, and how quickly the client provides required information. Star Studios™ will provide updates if there are significant changes.
+
+### 8. Revisions
+Reasonable revisions that match the original agreed request may be included. Major changes, new requirements, or requests made after approval may require additional payment or a revised delivery estimate.
+
+### 9. Refunds & Order Issues
+If an order cannot be completed, the client should contact Star Studios™ management for review. Refund requests are assessed individually based on the order’s progress and any work already completed. Any approved refund arrangement will be communicated clearly.
+
+### 10. Original Work & Use
+Clients may use completed work for the purpose agreed upon when ordering. Do not resell, redistribute, or claim Star Studios™ work as your own unless permission has been granted.
+
+For questions or order concerns, contact the Star Studios™ team through the official support system.`;
 
 const SERVICES_URL = 'https://discord.com/channels/1537352600700329994/1537371641724665937';
 
-const ROBLOX_GROUP_URL = 'https://www.roblox.com/groups/';
+const ROBLOX_GROUP_URL = 'https://www.roblox.com/communities/164925613';
 
-const AFFILIATES_REPLY = 'affiliates here!';
+const AFFILIATES_REPLY = '## Affiliates\nOpen a ticket to become an affiliate for Star Studios™.';
 
 // ──────────────────────────────────────────
 
@@ -59,6 +106,8 @@ async function handleSelect(i) {
 
   if (choice === 'affiliates') {
     const container = new ContainerBuilder()
+      .addMediaGalleryComponents(gallery(AFFILIATES_BANNER_URL))
+      .addSeparatorComponents(divider())
       .addTextDisplayComponents(text(AFFILIATES_REPLY));
 
     return i.reply(msg(container, true));
