@@ -206,17 +206,17 @@ module.exports = {
       .setPlaceholder('Explore Star options')
       .addOptions(
         {
-          label: '<:coc:1577986709214199828> Chain of Command',
+          label: `<:coc:1577986709214199828> Chain of Command`,
           description: 'Read our CoC',
           value: 'coc',
         },
         {
-          label: '<:groups:1577986959324749954> Roblox Group',
+          label: `<:groups:1577986959324749954> Roblox Group`,
           description: 'Visit our Roblox group',
           value: 'roblox_group',
         },
         {
-          label: '<:partner:1577266072673984533> Affiliates',
+          label: `<:partner:1577266072673984533> Affiliates`,
           description: 'Learn about our affiliates',
           value: 'affiliates',
         }
