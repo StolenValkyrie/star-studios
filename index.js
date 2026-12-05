@@ -8,6 +8,7 @@ const {
   Collection,
   REST,
   Routes,
+  Events,
 } = require('discord.js');
 
 const { PREFIX, TOKEN, GUILD_ID } = require('./utils/config');
@@ -88,7 +89,7 @@ async function deployCommands() {
   console.log('Registered ' + body.length + ' slash command(s).');
 }
 
-client.once('clientReady', async () => {
+client.once(Events.ClientReady, async () => {
   console.log('Logged in as ' + client.user.tag);
 
   try {
@@ -224,4 +225,7 @@ process.on('unhandledRejection', (e) =>
   console.error('Unhandled rejection:', e)
 );
 
-client.login(TOKEN);
+client.on('error', console.error);
+client.on('warn', console.warn);
+
+client.login(TOKEN).catch((e) => console.error('LOGIN FAILED:', e));
