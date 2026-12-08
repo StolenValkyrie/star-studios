@@ -127,7 +127,7 @@ module.exports = {
         .addTextDisplayComponents(text('# Credit Balance'))
         .addSeparatorComponents(divider())
         .addTextDisplayComponents(
-          text(`${user} currently has **${fmt(getBalance(user.id))} credits**.`)
+          text(`${user} has **${fmt(getBalance(user.id))} credits**.`)
         );
 
       return i.reply(msg(withFooter(container), false, NO_PINGS));

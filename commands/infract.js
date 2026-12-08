@@ -8,6 +8,7 @@ const { FOOTER } = require('../utils/config');
 const { text, divider, gallery, msg } = require('../utils/components');
 
 const BANNER_URL = 'https://cdn.phototourl.com/member/2026-12-08-39e5e25e-5094-4c26-85fc-c4b82d61ead8.png';
+const INFRACTION_CHANNEL_ID = '1579864710096883732';
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -74,10 +75,23 @@ module.exports = {
       container.addMediaGalleryComponents(gallery(FOOTER));
     }
 
-    return i.reply(
+    const channel = await i.guild.channels.fetch(INFRACTION_CHANNEL_ID);
+
+    if (!channel || !channel.isTextBased()) {
+      return i.reply({
+        content: 'Infraction channel not found or is not a text channel.',
+        ephemeral: true,
+      });
+    }
+
+    await i.deferReply({ ephemeral: true });
+
+    await channel.send(
       msg(container, false, {
         allowedMentions: { users: [staff.id] },
       })
     );
+
+    return i.editReply('Infraction notice successfully sent!');
   },
 };

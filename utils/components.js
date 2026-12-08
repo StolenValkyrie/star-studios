@@ -45,7 +45,7 @@ const section = (content, thumb) => {
 // Message payload for reply()/send()
 const msg = (container, ephemeral = false, extra = {}) => ({
   components: [container],
-  flags: V2 | (ephemeral ? EPH : 0),
+  flags: V2 | (ephemeral ? EPH : 0),  
   allowedMentions: { parse: [] },
   ...extra,
 });
