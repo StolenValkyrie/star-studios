@@ -22,49 +22,44 @@ const TOS_PAGES = [
   // Page 1
   `# STAR STUDIOS™
 ## TERMS OF SERVICE
-**Customer Guidelines & Order Policies**
 
-Star Studios™ provides custom liveries and creative services for Roblox communities. By placing an order, you agree to the terms below.
-
-## PAGE 1 — ORDERS & COMMUNICATION
+## PAGE 1 — ORDERS
 
 ### 1. Placing an Order
-Submit orders through the official Star Studios™ order system. Include clear requirements, references, and any necessary details. An order is confirmed only after an executive or assigned designer accepts it.
+Submit orders through the official order system with clear requirements and references. An order is confirmed once an executive or designer accepts it.
 
 ### 2. Design Preview
-Before payment, clients will receive a **test livery preview** to review the design direction and quality. This preview is a sample of the work Star Studios™ intends to create, not the completed order.
+Before payment, you'll get a **test livery preview** to review the design direction. It's a sample, not the finished order.
 
 ### 3. Communication
-Keep order discussions in the assigned ticket or official order channel. Please remain respectful, provide requested details promptly, and avoid duplicate tickets or pressuring staff.`,
+Keep discussions in your assigned ticket. Be respectful and avoid duplicate tickets.`,
 
   // Page 2
   `## PAGE 2 — PRICING & PAYMENT
 
 ### 4. Pricing
-Confirm the total price and included services with Star Studios™ before paying. Additional requests or changes beyond the agreed scope may require an updated price, which will be discussed before work continues.
+Confirm the total price before paying. Changes beyond the agreed scope may cost extra.
 
 ### 5. Payment Methods
-Accepted payment methods may include **gift cards, Robux, and Nitro or server boosts**. Availability and terms must be discussed and approved by Star Studios™ executives before payment.
+We may accept **gift cards, Robux, and Nitro or server boosts**. Terms must be approved by executives first.
 
-### 6. Tax & Transaction Fees
-Where a payment method applies a **30% platform tax or transaction deduction**, the client is responsible for covering that amount. This helps ensure Star Studios™ receives the agreed payment after the deduction. Studio Elite members are exempt from paying the 30% tax. The final amount will be confirmed with the client before payment is made.`,
+### 6. Tax & Fees
+If a method has a **30% platform tax**, the client covers it. Studio Elite members are exempt. The final amount is confirmed before payment.`,
 
   // Page 3
-  `## PAGE 3 — DELIVERY, REVISIONS & REFUNDS
+  `## PAGE 3 — DELIVERY & REFUNDS
 
 ### 7. Delivery
-Delivery times are estimates and may vary depending on order complexity, workload, and how quickly the client provides required information. Star Studios™ will provide updates if there are significant changes.
+Delivery times are estimates and may vary with complexity and workload.
 
 ### 8. Revisions
-Reasonable revisions that match the original agreed request may be included. Major changes, new requirements, or requests made after approval may require additional payment or a revised delivery estimate.
+Reasonable revisions are included. Major changes after approval may cost extra.
 
-### 9. Refunds & Order Issues
-If an order cannot be completed, the client should contact Star Studios™ management for review. Refund requests are assessed individually based on the order’s progress and any work already completed. Any approved refund arrangement will be communicated clearly.
+### 9. Refunds
+Contact management if an order can't be completed. Refunds are assessed case by case.
 
-### 10. Original Work & Use
-Clients may use completed work for the purpose agreed upon when ordering. Do not resell, redistribute, or claim Star Studios™ work as your own unless permission has been granted.
-
-For questions or order concerns, contact the Star Studios™ team through the official support system.`,
+### 10. Use of Work
+Use completed work as agreed. Don't resell or claim it as your own.`,
 ];
 
 const COC_TEXT = `# Chain of Command

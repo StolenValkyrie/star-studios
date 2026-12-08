@@ -139,6 +139,11 @@ client.on('interactionCreate', async (i) => {
       return await dashboard.handleSelect(i);
     }
 
+    // TOS page buttons (customId looks like "tos_page:1")
+    if (i.isButton() && i.customId.startsWith('tos_page:')) {
+      return await dashboard.handleTermsPage(i);
+    }
+
     // Buttons
     if (i.isButton() && buttons[i.customId]) {
       return await buttons[i.customId](i);

@@ -11,7 +11,7 @@ module.exports = {
     verifyPanel: process.env.VERIFY_CHANNEL_ID || '1550925130232889406',
     verifyLog: '1576944607512764557',
     ticketLog: '1576944559743569940',
-    modLog: process.env.MOD_LOG_CHANNEL_ID || '1537384611326464051',
+    modLog: process.env.MOD_LOG_CHANNEL_ID || '1579865614300872744',
   },
 
   TOKEN: process.env.TOKEN,
