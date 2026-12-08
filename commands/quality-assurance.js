@@ -13,7 +13,7 @@ const sharp = require('sharp'); // npm i sharp
 
 // ---- CONFIG ----
 const QA_ROLE_ID = '1579891946204176495'; // the @Quality Assurance role
-const WATERMARK_TEXT = 'STAR STUDIOS'; // change to your watermark text
+const WATERMARK_TEXT = 'S.S.'; // change to your watermark text
 const WATERMARK_OPACITY = 0.35;
 // ----------------
 
