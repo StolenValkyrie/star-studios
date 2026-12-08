@@ -47,7 +47,7 @@ module.exports = {
       .addTextDisplayComponents(
         new TextDisplayBuilder().setContent(
           `**<:card:1579880948210737284> Amount: ${fmt(amount)} R$**\n` +
-            `⭐️ After Tax: **${fmt(youReceive)} R$**\n` +
+            `After Tax: **${fmt(youReceive)} R$**\n` +
             `\<:tax:1579881397135609906> Roblox Tax: ${fmt(taxTaken)} R$ (30%)`
         )
       )
@@ -55,7 +55,7 @@ module.exports = {
       .addTextDisplayComponents(
         new TextDisplayBuilder().setContent(
           `**<:card:1579880948210737284> To get: ${fmt(amount)} R$**\n` +
-            `⚠️ Required: **${fmt(listPrice)} R$**\n` +
+            `! Required: **${fmt(listPrice)} R$**\n` +
             `\<:tax:1579881397135609906> Extra To Account for Tax: ${fmt(extra)} R$ extra`
         )
       )
