@@ -15,7 +15,7 @@ const verifyPanel = () => box({
   banner: 'https://cdn.phototourl.com/member/2026-11-30-5041692e-3846-4d9e-bfc7-74852fde702e.png',
   lines: [
     '# Verification\nWelcome to **Vision Designs**! Verify your Roblox account with Dock to unlock the server.',
-    'Press the button below and follow the steps. It only takes a minute.',
+    'Press the button below and follow the steps. It only takes a minute.\nUnable to verify? Go to https://discord.com/channels/1537352600700329994/1537368767703552010/1578174842786553867 and click on assistance.',
   ],
   rows: [
     row(btn('verify_start', 'Verify', ButtonStyle.Success)),

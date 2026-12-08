@@ -17,7 +17,10 @@ const BANNER_URL = 'https://cdn.phototourl.com/member/2026-11-30-0acafdf6-ac3d-4
 
 const AFFILIATES_BANNER_URL = 'https://cdn.phototourl.com/member/2026-12-03-3c56ae69-579f-4c55-924d-103a98bde2f9.png';
 
-const TOS_TEXT = `# STAR STUDIOS™
+// Terms of Service, one entry per page
+const TOS_PAGES = [
+  // Page 1
+  `# STAR STUDIOS™
 ## TERMS OF SERVICE
 **Customer Guidelines & Order Policies**
 
@@ -32,11 +35,10 @@ Submit orders through the official Star Studios™ order system. Include clear r
 Before payment, clients will receive a **test livery preview** to review the design direction and quality. This preview is a sample of the work Star Studios™ intends to create, not the completed order.
 
 ### 3. Communication
-Keep order discussions in the assigned ticket or official order channel. Please remain respectful, provide requested details promptly, and avoid duplicate tickets or pressuring staff.
+Keep order discussions in the assigned ticket or official order channel. Please remain respectful, provide requested details promptly, and avoid duplicate tickets or pressuring staff.`,
 
----
-
-## PAGE 2 — PRICING & PAYMENT
+  // Page 2
+  `## PAGE 2 — PRICING & PAYMENT
 
 ### 4. Pricing
 Confirm the total price and included services with Star Studios™ before paying. Additional requests or changes beyond the agreed scope may require an updated price, which will be discussed before work continues.
@@ -45,11 +47,10 @@ Confirm the total price and included services with Star Studios™ before paying
 Accepted payment methods may include **gift cards, Robux, and Nitro or server boosts**. Availability and terms must be discussed and approved by Star Studios™ executives before payment.
 
 ### 6. Tax & Transaction Fees
-Where a payment method applies a **30% platform tax or transaction deduction**, the client is responsible for covering that amount. This helps ensure Star Studios™ receives the agreed payment after the deduction. Studio Elite members are exempt from paying the 30% tax. The final amount will be confirmed with the client before payment is made.
+Where a payment method applies a **30% platform tax or transaction deduction**, the client is responsible for covering that amount. This helps ensure Star Studios™ receives the agreed payment after the deduction. Studio Elite members are exempt from paying the 30% tax. The final amount will be confirmed with the client before payment is made.`,
 
----
-
-## PAGE 3 — DELIVERY, REVISIONS & REFUNDS
+  // Page 3
+  `## PAGE 3 — DELIVERY, REVISIONS & REFUNDS
 
 ### 7. Delivery
 Delivery times are estimates and may vary depending on order complexity, workload, and how quickly the client provides required information. Star Studios™ will provide updates if there are significant changes.
@@ -63,7 +64,8 @@ If an order cannot be completed, the client should contact Star Studios™ manag
 ### 10. Original Work & Use
 Clients may use completed work for the purpose agreed upon when ordering. Do not resell, redistribute, or claim Star Studios™ work as your own unless permission has been granted.
 
-For questions or order concerns, contact the Star Studios™ team through the official support system.`;
+For questions or order concerns, contact the Star Studios™ team through the official support system.`,
+];
 
 const COC_TEXT = `# Chain of Command
 - <@&1569300861618884679>
@@ -92,17 +94,52 @@ const AFFILIATES_REPLY = '## Affiliates\nOpen a ticket to become an affiliate fo
 
 // ──────────────────────────────────────────
 
-async function handleTerms(i) {
-  const container = new ContainerBuilder()
-    .addTextDisplayComponents(text(TOS_TEXT));
+/* ---------------- Terms of Service (paged) ---------------- */
 
+function buildTosPage(page) {
+  const last = TOS_PAGES.length - 1;
+  const p = Math.min(Math.max(page, 0), last);
+
+  const container = new ContainerBuilder()
+    .addTextDisplayComponents(text(TOS_PAGES[p]))
+    .addSeparatorComponents(divider())
+    .addActionRowComponents(
+      row(
+        new ButtonBuilder()
+          .setCustomId(`tos_page:${p - 1}`)
+          .setLabel('Previous')
+          .setStyle(ButtonStyle.Secondary)
+          .setDisabled(p === 0),
+        new ButtonBuilder()
+          .setCustomId(`tos_page:${p + 1}`)
+          .setLabel('Next')
+          .setStyle(ButtonStyle.Secondary)
+          .setDisabled(p === last)
+      )
+    );
+
+  // Footer at the very bottom, below the buttons
   if (FOOTER) {
     container.addSeparatorComponents(divider());
     container.addMediaGalleryComponents(gallery(FOOTER));
   }
 
-  return i.reply(msg(container, true));
+  return container;
 }
+
+// "Terms of Services" button on the dashboard -> opens page 1
+async function handleTerms(i) {
+  return i.reply(msg(buildTosPage(0), true));
+}
+
+// Previous / Next buttons -> edits the same ephemeral message
+async function handleTermsPage(i) {
+  const page = parseInt(i.customId.split(':')[1], 10);
+
+  return i.update(msg(buildTosPage(Number.isNaN(page) ? 0 : page)));
+}
+
+/* ---------------- Dropdown ---------------- */
 
 async function handleSelect(i) {
   const choice = i.values[0];
@@ -239,5 +276,6 @@ module.exports = {
   },
 
   handleTerms,
+  handleTermsPage,
   handleSelect,
 };
