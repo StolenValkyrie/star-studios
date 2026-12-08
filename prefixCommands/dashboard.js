@@ -23,8 +23,6 @@ const TOS_PAGES = [
   `# STAR STUDIOS™
 ## TERMS OF SERVICE
 
-## PAGE 1 — ORDERS
-
 ### 1. Placing an Order
 Submit orders through the official order system with clear requirements and references. An order is confirmed once an executive or designer accepts it.
 
@@ -35,9 +33,8 @@ Before payment, you'll get a **test livery preview** to review the design direct
 Keep discussions in your assigned ticket. Be respectful and avoid duplicate tickets.`,
 
   // Page 2
-  `## PAGE 2 — PRICING & PAYMENT
 
-### 4. Pricing
+`### 4. Pricing
 Confirm the total price before paying. Changes beyond the agreed scope may cost extra.
 
 ### 5. Payment Methods
@@ -47,9 +44,8 @@ We may accept **gift cards, Robux, and Nitro or server boosts**. Terms must be a
 If a method has a **30% platform tax**, the client covers it. Studio Elite members are exempt. The final amount is confirmed before payment.`,
 
   // Page 3
-  `## PAGE 3 — DELIVERY & REFUNDS
 
-### 7. Delivery
+`### 7. Delivery
 Delivery times are estimates and may vary with complexity and workload.
 
 ### 8. Revisions
@@ -98,20 +94,21 @@ function buildTosPage(page) {
   const container = new ContainerBuilder()
     .addTextDisplayComponents(text(TOS_PAGES[p]))
     .addSeparatorComponents(divider())
-    .addActionRowComponents(
-      row(
-        new ButtonBuilder()
-          .setCustomId(`tos_page:${p - 1}`)
-          .setLabel('Previous')
-          .setStyle(ButtonStyle.Secondary)
-          .setDisabled(p === 0),
-        new ButtonBuilder()
-          .setCustomId(`tos_page:${p + 1}`)
-          .setLabel('Next')
-          .setStyle(ButtonStyle.Secondary)
-          .setDisabled(p === last)
-      )
-    );
+.addActionRowComponents(
+  row(
+    new ButtonBuilder()
+      .setCustomId(`tos_page:${p - 1}`)
+      .setLabel(`Page ${p}`)
+      .setStyle(ButtonStyle.Secondary)
+      .setDisabled(p === 0),
+
+    new ButtonBuilder()
+      .setCustomId(`tos_page:${p + 1}`)
+      .setLabel(`Page ${p + 2}`)
+      .setStyle(ButtonStyle.Secondary)
+      .setDisabled(p === last)
+  )
+);
 
   // Footer at the very bottom, below the buttons
   if (FOOTER) {

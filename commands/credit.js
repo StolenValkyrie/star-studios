@@ -127,7 +127,7 @@ module.exports = {
         .addTextDisplayComponents(text('# Credit Balance'))
         .addSeparatorComponents(divider())
         .addTextDisplayComponents(
-          text(`${user} has **${fmt(getBalance(user.id))} credits**.`)
+          text(`<:card:1579880948210737284> ${user} has **${fmt(getBalance(user.id))} credits**.`)
         );
 
       return i.reply(msg(withFooter(container), false, NO_PINGS));
@@ -171,8 +171,8 @@ module.exports = {
     const title = sub === 'add' ? '# Credits Added' : '# Credits Removed';
     const line =
       sub === 'add'
-        ? `**${fmt(changed)} credits** were added to ${user}.`
-        : `**${fmt(changed)} credits** were removed from ${user}.`;
+        ? `<:card:1579880948210737284> **${fmt(changed)} credits** were added to ${user}.`
+        : `<:card:1579880948210737284> **${fmt(changed)} credits** were removed from ${user}.`;
 
     const container = new ContainerBuilder()
       .addTextDisplayComponents(text(title))
